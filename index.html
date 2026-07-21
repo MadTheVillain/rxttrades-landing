@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rxttrades — Process-First Trading Education</title>
+<meta name="description" content="Rxttrades teaches the TTrades fractal / ICT-SMC method — mindset and process over signals. Join the waitlist for paid membership." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:," />
+<style>
+  :root{
+    --bg: #0a0c0f;
+    --bg-alt: #10141a;
+    --panel: #131820;
+    --border: #232a35;
+    --text: #eef1f5;
+    --text-dim: #9aa4b2;
+    --accent: #c9a24b;
+    --accent-2: #4bc98f;
+    --danger: #e0724f;
+    --radius: 10px;
+    --maxw: 1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(201,162,75,0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(75,201,143,0.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px;}
+
+  header.nav{
+    position:sticky; top:0; z-index:20;
+    background:rgba(10,12,15,0.85); backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:0.02em; font-size:18px;}
+  .brand .mark{
+    width:28px; height:28px; border-radius:6px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    display:flex; align-items:center; justify-content:center;
+    color:#0a0c0f; font-weight:800; font-size:14px;
+  }
+  .nav-cta{
+    font-size:14px; font-weight:600; padding:8px 16px; border-radius:8px;
+    background:var(--accent); color:#141414; text-decoration:none;
+  }
+  .nav-cta:hover{filter:brightness(1.08);}
+
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--accent-2); background:rgba(75,201,143,0.1);
+    border:1px solid rgba(75,201,143,0.25);
+    padding:6px 12px; border-radius:999px; margin-bottom:22px;
+  }
+  .badge .dot{width:6px; height:6px; border-radius:50%; background:var(--accent-2);}
+
+  section.hero{padding:88px 0 64px;}
+  .hero h1{
+    font-size:clamp(32px, 5.4vw, 56px);
+    line-height:1.08; letter-spacing:-0.02em;
+    margin:0 0 20px;
+    max-width:820px;
+  }
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.lede{
+    font-size:clamp(16px, 2vw, 19px);
+    color:var(--text-dim);
+    max-width:620px;
+    margin:0 0 36px;
+  }
+
+  .form-card{
+    background:var(--panel); border:1px solid var(--border);
+    border-radius:var(--radius); padding:24px;
+    max-width:520px;
+  }
+  .form-card h3{margin:0 0 6px; font-size:16px;}
+  .form-card .sub{color:var(--text-dim); font-size:13.5px; margin:0 0 18px;}
+  form{display:flex; flex-direction:column; gap:12px;}
+  .row{display:flex; gap:10px; flex-wrap:wrap;}
+  input[type=email]{
+    flex:1 1 220px;
+    background:var(--bg-alt); border:1px solid var(--border); color:var(--text);
+    padding:13px 14px; border-radius:8px; font-size:15px; outline:none;
+  }
+  input[type=email]:focus{border-color:var(--accent);}
+  button.submit{
+    background:var(--accent); color:#141414; border:none; cursor:pointer;
+    font-weight:700; font-size:15px; padding:13px 20px; border-radius:8px;
+    white-space:nowrap;
+  }
+  button.submit:hover{filter:brightness(1.08);}
+  button.submit:disabled{opacity:0.6; cursor:default;}
+  .fineprint{font-size:12px; color:var(--text-dim); margin-top:2px;}
+  .honey{position:absolute; left:-9999px; opacity:0; height:0; width:0;}
+
+  .form-status{font-size:14px; margin-top:4px; display:none;}
+  .form-status.ok{display:block; color:var(--accent-2);}
+  .form-status.err{display:block; color:var(--danger);}
+
+  .stat-strip{
+    display:flex; gap:28px; flex-wrap:wrap; margin-top:40px;
+    color:var(--text-dim); font-size:13.5px;
+  }
+  .stat-strip strong{color:var(--text); font-size:15px; display:block;}
+
+  section.value{padding:56px 0; border-top:1px solid var(--border);}
+  .value h2{font-size:clamp(22px,3vw,30px); margin:0 0 12px; letter-spacing:-0.01em;}
+  .value .sub{color:var(--text-dim); max-width:640px; margin:0 0 40px;}
+  .grid3{display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;}
+  @media (max-width:820px){ .grid3{grid-template-columns:1fr;} }
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px;
+  }
+  .card .icon{
+    width:36px; height:36px; border-radius:8px;
+    background:rgba(201,162,75,0.12); border:1px solid rgba(201,162,75,0.3);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent); font-size:16px; margin-bottom:14px; font-weight:700;
+  }
+  .card h4{margin:0 0 8px; font-size:16px;}
+  .card p{margin:0; color:var(--text-dim); font-size:14px;}
+
+  section.method{padding:56px 0; border-top:1px solid var(--border);}
+  .method-list{display:flex; flex-direction:column; gap:0; margin-top:28px;}
+  .method-item{
+    display:flex; gap:18px; padding:20px 0; border-bottom:1px solid var(--border);
+  }
+  .method-item:last-child{border-bottom:none;}
+  .method-item .num{
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color:var(--accent); font-size:14px; font-weight:700; padding-top:2px; width:28px; flex-shrink:0;
+  }
+  .method-item h4{margin:0 0 4px; font-size:15.5px;}
+  .method-item p{margin:0; color:var(--text-dim); font-size:14px; max-width:640px;}
+
+  section.cta{
+    padding:64px 0; border-top:1px solid var(--border);
+    background:linear-gradient(180deg, transparent, rgba(201,162,75,0.04));
+  }
+  .cta-box{
+    background:var(--panel); border:1px solid var(--border); border-radius:16px;
+    padding:40px; display:flex; flex-wrap:wrap; gap:32px; align-items:center; justify-content:space-between;
+  }
+  .cta-box .left{max-width:440px;}
+  .cta-box h3{margin:0 0 8px; font-size:22px;}
+  .cta-box p{margin:0; color:var(--text-dim); font-size:14.5px;}
+
+  footer{border-top:1px solid var(--border); padding:32px 0 48px;}
+  footer .wrap{display:flex; flex-direction:column; gap:14px;}
+  .disclaimer{
+    font-size:12px; color:var(--text-dim); line-height:1.6;
+    background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; padding:14px 16px;
+  }
+  .footer-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12.5px; color:var(--text-dim);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="mark">R</span> Rxttrades</div>
+    <a href="#join" class="nav-cta">Join waitlist</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot"></span> Currently in private beta — waitlist only</span>
+    <h1>Trade the <span class="accent">process</span>, not the prediction.</h1>
+    <p class="lede">
+      Rxttrades teaches the TTrades fractal / ICT-SMC method the way it should be taught —
+      as a repeatable process, not a stream of calls. Structure, liquidity, and fractal alignment,
+      broken down so you can build your own read of the market instead of borrowing ours.
+    </p>
+
+    <div class="form-card" id="join">
+      <h3>Join the paid membership waitlist</h3>
+      <p class="sub">Get on the list for early access + free process breakdowns while you wait. No spam, no signals — education only.</p>
+      <form id="waitlist-form" action="https://formsubmit.co/ajax/ryanlugg@gmail.com" method="POST">
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_subject" value="Rxttrades waitlist signup">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="source" value="landing_v1">
+        <div class="row">
+          <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="submit">Reserve my spot</button>
+        </div>
+        <p class="fineprint">By joining you agree to receive occasional emails from Rxttrades. Unsubscribe anytime.</p>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+
+    <div class="stat-strip">
+      <div><strong>Process-first</strong>mindset &amp; risk before entries</div>
+      <div><strong>Fractal-based</strong>PDH/PDL, FVGs, order blocks, alignment</div>
+      <div><strong>Community</strong>chart reviews, not signal calls</div>
+    </div>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <h2>What membership will include</h2>
+    <p class="sub">Built for traders who want to understand the "why" behind every level, not just the level itself.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="icon">01</div>
+        <h4>Fractal breakdowns</h4>
+        <p>Recurring, repeatable chart walkthroughs applying the TTrades fractal across timeframes — so the concepts click, not just the calls.</p>
+      </div>
+      <div class="card">
+        <div class="icon">02</div>
+        <h4>Process &amp; mindset</h4>
+        <p>Risk, journaling, and decision-making frameworks. The unglamorous parts of trading that actually separate outcomes over time.</p>
+      </div>
+      <div class="card">
+        <div class="icon">03</div>
+        <h4>Community &amp; review</h4>
+        <p>A space to bring your own charts and get process-focused feedback — not "buy here, sell here" signals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="method">
+  <div class="wrap">
+    <h2>How we teach the method</h2>
+    <p class="sub">Three ideas, applied consistently — over and over, until they're second nature.</p>
+    <div class="method-list">
+      <div class="method-item">
+        <div class="num">01</div>
+        <div><h4>Fractal alignment</h4><p>Reading structure across higher and lower timeframes so entries align with the dominant fractal, not against it.</p></div>
+      </div>
+      <div class="method-item">
+        <div class="num">02</div>
+        <div><h4>Key levels</h4><p>PDH/PDL, fair value gaps, and order blocks — treated as a map of liquidity and intent, not magic lines.</p></div>
+      </div>
+      <div class="method-item">
+        <div class="num">03</div>
+        <div><h4>Process over prediction</h4><p>A consistent framework for entries, invalidation, and risk — repeatable regardless of what the market does next.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <div class="left">
+        <h3>Early members get the best price.</h3>
+        <p>Waitlist members will be first in line when paid membership opens, with founding-member pricing locked in.</p>
+      </div>
+      <a href="#join" class="nav-cta">Join the waitlist →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer">
+      <strong>Educational content only.</strong> Rxttrades provides trading education and process frameworks.
+      Nothing on this page or in any Rxttrades material is financial advice, a signal, or a recommendation to
+      buy or sell any security or instrument. Trading involves substantial risk of loss. Past performance and
+      hypothetical examples are not indicative of future results. Always do your own research and consult a
+      licensed advisor before making financial decisions.
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rxttrades. All rights reserved.</span>
+      <span>Staging preview — not linked publicly.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var form = document.getElementById('waitlist-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = form.querySelector('button.submit');
+    var honey = form.querySelector('input[name="_honey"]');
+    if (honey && honey.value) { return; }
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    status.className = 'form-status';
+    status.textContent = '';
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function(res){
+      if (!res.ok) { throw new Error('bad status'); }
+      return res.json().catch(function(){ return {}; });
+    }).then(function(){
+      status.className = 'form-status ok';
+      status.textContent = "You're on the list. Watch your inbox.";
+      btn.textContent = 'Reserved ✓';
+      form.querySelector('input[name="email"]').value = '';
+      try {
+        var key = 'rxt_waitlist_submitted';
+        localStorage.setItem(key, String((parseInt(localStorage.getItem(key) || '0', 10) || 0) + 1));
+      } catch (err) {}
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = 'Reserve my spot';
+      status.className = 'form-status err';
+      status.textContent = "Something went wrong — please try again in a moment.";
+    });
+  });
+</script>
+
+</body>
+</html>
